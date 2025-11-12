@@ -11,6 +11,8 @@
       --secondary: #ff4081;
       --bg: #f9f9f9;
       --text: #333;
+      --green: #4CAF50;
+      --red: #f44336;
     }
 
     body {
@@ -34,7 +36,7 @@
       background: var(--bg);
       margin: 30px auto;
       width: 90%;
-      max-width: 700px;
+      max-width: 800px;
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 0 15px rgba(0,0,0,0.2);
@@ -46,17 +48,18 @@
     }
 
     form {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
+      margin-bottom: 20px;
     }
 
-    input {
+    input, select {
       padding: 10px;
       border-radius: 8px;
       border: 2px solid var(--primary);
       outline: none;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     button {
@@ -95,6 +98,16 @@
       background-color: #f2f2f2;
     }
 
+    .pemasukan {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .pengeluaran {
+      color: var(--red);
+      font-weight: bold;
+    }
+
     .total {
       margin-top: 20px;
       font-size: 18px;
@@ -116,22 +129,29 @@
 
   <main>
     <section class="form-section">
-      <h2>Tambah Data Kas</h2>
+      <h2>Catat Transaksi</h2>
       <form id="kasForm">
-        <input type="text" id="nama" placeholder="Nama Siswa" required>
-        <input type="number" id="jumlah" placeholder="Jumlah Uang (Rp)" required>
+        <input type="text" id="nama" placeholder="Nama Siswa / Keperluan" required>
+        <input type="number" id="jumlah" placeholder="Jumlah (Rp)" required>
+        <select id="tipe" required>
+          <option value="pemasukan">Pemasukan</option>
+          <option value="pengeluaran">Pengeluaran</option>
+        </select>
+        <input type="text" id="keterangan" placeholder="Keterangan (misal: Kas Mingguan)" required>
         <button type="submit">Tambah</button>
       </form>
     </section>
 
     <section class="table-section">
-      <h2>Daftar Kas Siswa</h2>
+      <h2>Riwayat Transaksi</h2>
       <table id="kasTable">
         <thead>
           <tr>
             <th>No</th>
-            <th>Nama</th>
+            <th>Nama / Keperluan</th>
+            <th>Tipe</th>
             <th>Jumlah (Rp)</th>
+            <th>Keterangan</th>
             <th>Aksi</th>
           </tr>
         </thead>
@@ -139,7 +159,7 @@
       </table>
 
       <div class="total">
-        💰 <b>Total Kas: </b><span id="totalKas">0</span> Rupiah
+        💰 <b>Total Saldo: </b><span id="totalKas">0</span> Rupiah
       </div>
     </section>
   </main>
@@ -153,6 +173,8 @@
     const form = document.getElementById("kasForm");
     const namaInput = document.getElementById("nama");
     const jumlahInput = document.getElementById("jumlah");
+    const tipeInput = document.getElementById("tipe");
+    const ketInput = document.getElementById("keterangan");
     const tableBody = document.querySelector("#kasTable tbody");
     const totalKas = document.getElementById("totalKas");
 
@@ -163,12 +185,13 @@
 
       const nama = namaInput.value.trim();
       const jumlah = parseInt(jumlahInput.value);
+      const tipe = tipeInput.value;
+      const keterangan = ketInput.value.trim();
 
-      if (nama && jumlah > 0) {
-        kasList.push({ nama, jumlah });
+      if (nama && jumlah > 0 && keterangan) {
+        kasList.push({ nama, jumlah, tipe, keterangan });
         updateTable();
-        namaInput.value = "";
-        jumlahInput.value = "";
+        form.reset();
       }
     });
 
@@ -177,13 +200,22 @@
       let total = 0;
 
       kasList.forEach((item, index) => {
-        total += item.jumlah;
         const row = document.createElement("tr");
+        const classTipe = item.tipe === "pemasukan" ? "pemasukan" : "pengeluaran";
+
+        // hitung total
+        if (item.tipe === "pemasukan") {
+          total += item.jumlah;
+        } else {
+          total -= item.jumlah;
+        }
 
         row.innerHTML = `
           <td>${index + 1}</td>
           <td>${item.nama}</td>
+          <td class="${classTipe}">${item.tipe.toUpperCase()}</td>
           <td>${item.jumlah.toLocaleString()}</td>
+          <td>${item.keterangan}</td>
           <td><button onclick="hapusData(${index})">❌ Hapus</button></td>
         `;
         tableBody.appendChild(row);
