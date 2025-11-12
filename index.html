@@ -4,7 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bendahara Kelas</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 🌈 STYLE COLORFUL */
+    :root {
+      --primary: #00bcd4;
+      --secondary: #ff4081;
+      --bg: #f9f9f9;
+      --text: #333;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #00bcd4, #ff4081);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      background: rgba(255,255,255,0.3);
+      padding: 20px;
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    main {
+      background: var(--bg);
+      margin: 30px auto;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--primary);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff79a9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: right;
+      color: var(--secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      color: white;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -45,6 +148,54 @@
     <p>© 2025 Bendahara Kelas | TKJ Project</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    // ⚙️ SCRIPT JS
+    const form = document.getElementById("kasForm");
+    const namaInput = document.getElementById("nama");
+    const jumlahInput = document.getElementById("jumlah");
+    const tableBody = document.querySelector("#kasTable tbody");
+    const totalKas = document.getElementById("totalKas");
+
+    let kasList = [];
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nama = namaInput.value.trim();
+      const jumlah = parseInt(jumlahInput.value);
+
+      if (nama && jumlah > 0) {
+        kasList.push({ nama, jumlah });
+        updateTable();
+        namaInput.value = "";
+        jumlahInput.value = "";
+      }
+    });
+
+    function updateTable() {
+      tableBody.innerHTML = "";
+      let total = 0;
+
+      kasList.forEach((item, index) => {
+        total += item.jumlah;
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${item.nama}</td>
+          <td>${item.jumlah.toLocaleString()}</td>
+          <td><button onclick="hapusData(${index})">❌ Hapus</button></td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      totalKas.textContent = total.toLocaleString();
+    }
+
+    function hapusData(index) {
+      kasList.splice(index, 1);
+      updateTable();
+    }
+  </script>
 </body>
 </html>
