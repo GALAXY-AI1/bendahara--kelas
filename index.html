@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bendahara Kelas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📘 Aplikasi Bendahara Kelas</h1>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Tambah Data Kas</h2>
+      <form id="kasForm">
+        <input type="text" id="nama" placeholder="Nama Siswa" required>
+        <input type="number" id="jumlah" placeholder="Jumlah Uang (Rp)" required>
+        <button type="submit">Tambah</button>
+      </form>
+    </section>
+
+    <section class="table-section">
+      <h2>Daftar Kas Siswa</h2>
+      <table id="kasTable">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jumlah (Rp)</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="total">
+        💰 <b>Total Kas: </b><span id="totalKas">0</span> Rupiah
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Bendahara Kelas | TKJ Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
